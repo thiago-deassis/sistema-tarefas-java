@@ -6,7 +6,7 @@ public class Tarefa {
         this.titulo = titulo;
         this.concluida = false;
     }
-    public void MarcarComoConcluida() {
+    public void marcarComoConcluida() {
         this.concluida = true;
     }
 
