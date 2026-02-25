@@ -37,7 +37,7 @@ public class PrincipalTarefa {
                     s.nextLine();
 
                     if (numero > 0 && numero <= tarefas.size()) {
-                        tarefas.get(numero - 1).MarcarComoConcluida();
+                        tarefas.get(numero - 1).marcarComoConcluida();
                         System.out.println("Tarefa concluída com sucesso.");
                     }
                     else {
