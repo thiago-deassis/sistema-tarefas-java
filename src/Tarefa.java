@@ -1,11 +1,18 @@
 public class Tarefa {
-    String titulo;
-    boolean concluida;
+    private String titulo;
+    private boolean concluida;
 
     public Tarefa(String titulo) {
         this.titulo = titulo;
         this.concluida = false;
     }
+
+    public String getTitulo() {return titulo;}
+
+    public void setTitulo(String titulo) {this.titulo = titulo;}
+
+    public boolean isConcluida() {return concluida;}
+
     public void marcarComoConcluida() {
         this.concluida = true;
     }
@@ -13,9 +20,9 @@ public class Tarefa {
     @Override
     public String toString() {
         if (concluida) {
-            return titulo + " [Concluída]";
+            return getTitulo() + " [Concluída]";
         } else {
-            return titulo + " [Pendente]";
+            return getTitulo() + " [Pendente]";
         }
     }
 }
