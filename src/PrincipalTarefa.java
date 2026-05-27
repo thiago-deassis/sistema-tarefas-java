@@ -1,18 +1,16 @@
 import java.util.ArrayList;
 import java.util.Scanner;
+
+
 public class PrincipalTarefa {
     public static void main(String[] args) {
         Scanner s = new Scanner(System.in);
         ArrayList<Tarefa> tarefas = new ArrayList<>();
         int opcao;
 
+
         do {
-            System.out.println("==MENU==");
-            System.out.println("1 - Cadastrar tarefa");
-            System.out.println("2 - Listar tarefa");
-            System.out.println("3 - Marcar tarefa como concluída");
-            System.out.println("4 - Sair");
-            System.out.println("Escolha: ");
+            mostrarMenu();
             opcao = s.nextInt();
             s.nextLine();
 
@@ -22,16 +20,13 @@ public class PrincipalTarefa {
                 tarefas.add(new Tarefa(titulo));
             }
             if (opcao == 2) {
-                System.out.println("==LISTA DE TAREFAS==");
-                for (int i = 0; i<tarefas.size();i++) {
-                    System.out.println((i + 1) + " - " + tarefas.get(i));
-                }
+                listarTarefas(tarefas);
             }
+
             if (opcao == 3) {
                 if (tarefas.isEmpty()) {
                     System.out.println("Não há tarefas para concluir!");
-                }
-                else {
+                } else {
                     System.out.println("Digite o número da tarefa que deseja concluir: ");
                     int numero = s.nextInt();
                     s.nextLine();
@@ -39,25 +34,55 @@ public class PrincipalTarefa {
                     if (numero > 0 && numero <= tarefas.size()) {
                         tarefas.get(numero - 1).marcarComoConcluida();
                         System.out.println("Tarefa concluída com sucesso.");
-                    }
-                    else {
+                    } else {
                         System.out.println("Número inválido");
                     }
                 }
 
             }
+            if (opcao == 4) {
+                if (tarefas.isEmpty()) {
+                    System.out.println("Não existem tarefas para excluir");
+                } else {
+                    for (int i = 0; i < tarefas.size(); i++) {
+                        System.out.println((i + 1) + " - " + tarefas.get(i));
+                    }
+                    System.out.println("Digite o número da tarefa que deseja excluir");
+                    int numero = s.nextInt();
+                    s.nextLine();
+                    if (numero > 0 && numero <= tarefas.size()) {
+                        tarefas.remove(numero - 1);
+                    } else {
+                        System.out.println("Número inválido");
+                    }
 
+                }
+            }
         }
-        while(opcao !=4);
-            System.out.println("Saindo...");
-
-
-
-
-
-
-
+        while(opcao !=5);
+        System.out.println("Saindo...");
 
         s.close();
-    }
 }
+    public static void mostrarMenu() {
+        System.out.println("==MENU==");
+        System.out.println("1 - Cadastrar tarefa");
+        System.out.println("2 - Listar tarefa");
+        System.out.println("3 - Marcar tarefa como concluída");
+        System.out.println("4 - Excluir tarefa");
+        System.out.println("5 - Sair");
+        System.out.println("Escolha: ");
+    }
+
+
+    public static void listarTarefas(ArrayList<Tarefa>tarefas) {
+        if (tarefas.isEmpty()) {
+            System.out.println("A lista está vazia");
+        } else {
+            System.out.println("==LISTA DE TAREFAS==");
+            for (int i = 0; i < tarefas.size(); i++) {
+                System.out.println((i + 1) + " - " + tarefas.get(i));
+            }
+        }
+    }
+    }

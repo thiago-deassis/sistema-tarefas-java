@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 public class Tarefa {
     private String titulo;
     private boolean concluida;
@@ -16,7 +18,6 @@ public class Tarefa {
     public void marcarComoConcluida() {
         this.concluida = true;
     }
-
     @Override
     public String toString() {
         if (concluida) {
