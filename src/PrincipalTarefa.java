@@ -15,55 +15,25 @@ public class PrincipalTarefa {
             s.nextLine();
 
             if (opcao == 1) {
-                System.out.println("Digite o título da tarefa: ");
-                String titulo = s.nextLine();
-                tarefas.add(new Tarefa(titulo));
+                cadastrarTarefa(tarefas, s);
             }
             if (opcao == 2) {
                 listarTarefas(tarefas);
             }
 
             if (opcao == 3) {
-                if (tarefas.isEmpty()) {
-                    System.out.println("Não há tarefas para concluir!");
-                } else {
-                    System.out.println("Digite o número da tarefa que deseja concluir: ");
-                    int numero = s.nextInt();
-                    s.nextLine();
-
-                    if (numero > 0 && numero <= tarefas.size()) {
-                        tarefas.get(numero - 1).marcarComoConcluida();
-                        System.out.println("Tarefa concluída com sucesso.");
-                    } else {
-                        System.out.println("Número inválido");
-                    }
-                }
-
+                concluirTarefa(tarefas, s);
             }
             if (opcao == 4) {
-                if (tarefas.isEmpty()) {
-                    System.out.println("Não existem tarefas para excluir");
-                } else {
-                    for (int i = 0; i < tarefas.size(); i++) {
-                        System.out.println((i + 1) + " - " + tarefas.get(i));
-                    }
-                    System.out.println("Digite o número da tarefa que deseja excluir");
-                    int numero = s.nextInt();
-                    s.nextLine();
-                    if (numero > 0 && numero <= tarefas.size()) {
-                        tarefas.remove(numero - 1);
-                    } else {
-                        System.out.println("Número inválido");
-                    }
-
-                }
+                excluirTarefa(tarefas, s);
             }
         }
-        while(opcao !=5);
-        System.out.println("Saindo...");
+            while (opcao != 5) ;
+            System.out.println("Saindo...");
 
-        s.close();
-}
+            s.close();
+
+    }
     public static void mostrarMenu() {
         System.out.println("==MENU==");
         System.out.println("1 - Cadastrar tarefa");
@@ -85,4 +55,46 @@ public class PrincipalTarefa {
             }
         }
     }
+    public static void cadastrarTarefa(ArrayList<Tarefa>tarefas, Scanner s) {
+        System.out.println("Digite o título da tarefa: ");
+        String titulo = s.nextLine();
+        tarefas.add(new Tarefa(titulo));
     }
+    public static void concluirTarefa(ArrayList<Tarefa>tarefas, Scanner s) {
+        if (tarefas.isEmpty()) {
+            System.out.println("Não há tarefas para concluir!");
+        } else {
+            System.out.println("Digite o número da tarefa que deseja concluir: ");
+            int numero = s.nextInt();
+            s.nextLine();
+
+            if (numero > 0 && numero <= tarefas.size()) {
+                tarefas.get(numero - 1).marcarComoConcluida();
+                System.out.println("Tarefa concluída com sucesso.");
+            } else {
+                System.out.println("Número inválido");
+            }
+        }
+
+    }
+    public static void excluirTarefa(ArrayList<Tarefa>tarefas, Scanner s) {
+            if (tarefas.isEmpty()) {
+                System.out.println("Não existem tarefas para excluir");
+            } else {
+                for (int i = 0; i < tarefas.size(); i++) {
+                    System.out.println((i + 1) + " - " + tarefas.get(i));
+                }
+                System.out.println("Digite o número da tarefa que deseja excluir");
+                int numero = s.nextInt();
+                s.nextLine();
+                if (numero > 0 && numero <= tarefas.size()) {
+                    tarefas.remove(numero - 1);
+                } else {
+                    System.out.println("Número inválido");
+                }
+
+            }
+        }
+    }
+
+
