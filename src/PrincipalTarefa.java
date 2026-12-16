@@ -5,7 +5,7 @@ import java.util.Scanner;
 public class PrincipalTarefa {
     public static void main(String[] args) {
         Scanner s = new Scanner(System.in);
-        ArrayList<Tarefa> tarefas = new ArrayList<>();
+        GerenciadorTarefas gerenciador = new GerenciadorTarefas();
         int opcao;
 
 
@@ -15,14 +15,19 @@ public class PrincipalTarefa {
             s.nextLine();
 
             if (opcao == 1) {
-                cadastrarTarefa(tarefas, s);
+                System.out.println("Digite o título da tarefa");
+                String titulo = s.nextLine();
+                gerenciador.cadastrarTarefa(titulo);
             }
             if (opcao == 2) {
                 listarTarefas(tarefas);
             }
 
             if (opcao == 3) {
-                concluirTarefa(tarefas, s);
+                System.out.println("Digite o número da tarefa que deseja concluir");
+                int numero = s.nextInt();
+                s.nextLine();
+                gerenciador.concluirTarefa(numero);
             }
             if (opcao == 4) {
                 excluirTarefa(tarefas, s);
