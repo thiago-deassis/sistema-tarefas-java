@@ -20,7 +20,7 @@ public class PrincipalTarefa {
                 gerenciador.cadastrarTarefa(titulo);
             }
             if (opcao == 2) {
-                listarTarefas(tarefas);
+               gerenciador.listarTarefas();
             }
 
             if (opcao == 3) {
@@ -30,10 +30,21 @@ public class PrincipalTarefa {
                 gerenciador.concluirTarefa(numero);
             }
             if (opcao == 4) {
-                excluirTarefa(tarefas, s);
+               System.out.println("Digite o número da tarefa a ser excluída");
+               int numero = s.nextInt();
+               s.nextLine();
+               gerenciador.excluirTarefa(numero);
+            }
+            if (opcao == 5) {
+                System.out.println("Digite o número da tarefa a ser editada");
+                int numero = s.nextInt();
+                s.nextLine();
+                System.out.println("Digite o novo título da tarefa");
+                String novoTitulo = s.nextLine();
+                gerenciador.editarTarefa(numero, novoTitulo);
             }
         }
-            while (opcao != 5) ;
+            while (opcao != 6) ;
             System.out.println("Saindo...");
 
             s.close();
